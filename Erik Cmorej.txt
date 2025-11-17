@@ -1,0 +1,27 @@
+import tkinter as tk
+from tkinter import simpledialog, messagebox
+
+zoznam_mien = []
+
+
+root = tk.Tk()
+root.withdraw()  
+
+pocet = abs(int(simpledialog.askstring("Počet mien", "Zadaj počet:")))
+
+for i in range(pocet):
+    meno = simpledialog.askstring("Meno", f"Zadaj meno a priezvisko {i+1}:")
+    if meno:
+        meno = meno.title()
+        zoznam_mien.append(meno)
+
+zoznam_mien.sort()
+
+
+vystup = ""
+for i, a in enumerate(zoznam_mien, start=1):
+    vystup += f"{i}. {a}\n"
+
+messagebox.showinfo("Zoradené mená", vystup)
+
+root.destroy()
